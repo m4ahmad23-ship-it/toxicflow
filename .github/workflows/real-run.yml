@@ -1,0 +1,77 @@
+# Run the pipeline on a real mainnet window. Started by hand from the Actions tab.
+#
+# Needs one repository secret:
+#   RPC_URL        an Ethereum mainnet JSON-RPC endpoint
+# Optional, for the memo step (any OpenAI-compatible chat-completions endpoint):
+#   MEMO_API_URL, MEMO_API_KEY, MEMO_MODEL
+#
+# The results are uploaded as an artifact; nothing is committed by this workflow.
+name: real-run
+
+on:
+  workflow_dispatch:
+    inputs:
+      from_block:
+        description: First block (inclusive)
+        required: true
+      to_block:
+        description: Last block (inclusive)
+        required: true
+      dates:
+        description: UTC dates the window touches, space separated (YYYY-MM-DD). Include the day after if it ends near midnight.
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      FROM_BLOCK: ${{ inputs.from_block }}
+      TO_BLOCK: ${{ inputs.to_block }}
+      DATES: ${{ inputs.dates }}
+      RPC_URL: ${{ secrets.RPC_URL }}
+      MEMO_API_URL: ${{ secrets.MEMO_API_URL }}
+      MEMO_API_KEY: ${{ secrets.MEMO_API_KEY }}
+      MEMO_MODEL: ${{ secrets.MEMO_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # editable install: the package reads its SQL files from the repository's sql/ folder
+      - run: python -m pip install --quiet -e .
+
+      - name: Download Binance ETHUSDC 1-minute klines
+        run: |
+          mkdir -p data/klines
+          for day in $DATES; do
+            case "$day" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) echo "bad date: $day"; exit 1 ;; esac
+            curl -fsSL "https://data.binance.vision/data/spot/daily/klines/ETHUSDC/1m/ETHUSDC-1m-$day.zip" -o "data/$day.zip"
+            unzip -o -q "data/$day.zip" -d data/klines
+          done
+
+      - name: Ingest swaps and reference prices
+        run: |
+          args=()
+          for file in data/klines/*.csv; do args+=(--klines-csv "$file"); done
+          python -m toxicflow.ingest --db data/toxicflow.db \
+            --from-block "$FROM_BLOCK" --to-block "$TO_BLOCK" "${args[@]}"
+
+      - name: Run the SQL reports
+        run: python -m toxicflow.analyze --db data/toxicflow.db --out results/results.json
+
+      - name: Draft the memo
+        if: env.MEMO_API_KEY != ''
+        run: python -m toxicflow.memo --results results/results.json --out results/memo.md
+
+      - name: Verify every number in the memo
+        if: env.MEMO_API_KEY != ''
+        run: python -m toxicflow.verify_memo --results results/results.json --memo results/memo.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ inputs.from_block }}-${{ inputs.to_block }}
+          path: results/

@@ -1,0 +1,42 @@
+# Lint, type check and test on every push and pull request. No network, no
+# secrets: the Python tests run on fixtures and the Foundry test runs in a local EVM.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install --quiet -r requirements-dev.txt
+      - name: ruff
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+      - name: mypy
+        run: python -m mypy
+      - name: pytest
+        run: python -m pytest -q
+
+  solidity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Fetch forge-std
+        run: git clone --quiet --depth 1 https://github.com/foundry-rs/forge-std contracts/lib/forge-std
+      - name: forge test
+        working-directory: contracts
+        run: forge test -vv
