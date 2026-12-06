@@ -1,0 +1,29 @@
+[project]
+name = "toxicflow"
+version = "0.1.0"
+description = "Toxic-flow analysis of Uniswap v3 pools from raw EVM event logs"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.31"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+files = ["src"]
+python_version = "3.11"
+strict = true

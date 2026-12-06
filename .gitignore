@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+.venv/
+
+# Local data and run outputs. Real-run results are committed deliberately
+# under results/published/ only.
+data/
+results/*
+!results/published/
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/lib/
