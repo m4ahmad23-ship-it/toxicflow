@@ -1,0 +1,626 @@
+{
+  "020_hourly_volume_fees": [
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796508000,
+      "swaps": 478,
+      "volume_usdc": 4441105.020634,
+      "fees_usdc": 2219.148205093574
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796511600,
+      "swaps": 536,
+      "volume_usdc": 3849806.421604,
+      "fees_usdc": 1924.5333927067445
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796515200,
+      "swaps": 473,
+      "volume_usdc": 2103760.280339,
+      "fees_usdc": 1051.873947992485
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796518800,
+      "swaps": 466,
+      "volume_usdc": 4488119.614131,
+      "fees_usdc": 2242.6801135739097
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796522400,
+      "swaps": 499,
+      "volume_usdc": 4348983.455956,
+      "fees_usdc": 2173.0066698149785
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796526000,
+      "swaps": 630,
+      "volume_usdc": 4095183.876883,
+      "fees_usdc": 2044.5173080182483
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796529600,
+      "swaps": 400,
+      "volume_usdc": 1611281.218087,
+      "fees_usdc": 805.6880083887057
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796533200,
+      "swaps": 410,
+      "volume_usdc": 2473327.964604,
+      "fees_usdc": 1236.5817620804428
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796536800,
+      "swaps": 283,
+      "volume_usdc": 1207894.413115,
+      "fees_usdc": 603.9540876733595
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796540400,
+      "swaps": 324,
+      "volume_usdc": 1144232.416775,
+      "fees_usdc": 572.1698780482774
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796544000,
+      "swaps": 371,
+      "volume_usdc": 1495956.147784,
+      "fees_usdc": 747.99656433973
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796547600,
+      "swaps": 322,
+      "volume_usdc": 1268585.266372,
+      "fees_usdc": 634.3255257487581
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796551200,
+      "swaps": 407,
+      "volume_usdc": 1876645.122277,
+      "fees_usdc": 938.2695945412703
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796554800,
+      "swaps": 404,
+      "volume_usdc": 1460423.40843,
+      "fees_usdc": 730.2506155070008
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796558400,
+      "swaps": 594,
+      "volume_usdc": 3464531.522427,
+      "fees_usdc": 1731.5784736831747
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796562000,
+      "swaps": 409,
+      "volume_usdc": 2473098.814021,
+      "fees_usdc": 1236.318212931943
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796565600,
+      "swaps": 526,
+      "volume_usdc": 3191140.468564,
+      "fees_usdc": 1595.4186307711775
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796569200,
+      "swaps": 465,
+      "volume_usdc": 2666264.386409,
+      "fees_usdc": 1333.0634279329734
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796572800,
+      "swaps": 466,
+      "volume_usdc": 2624721.588174,
+      "fees_usdc": 1312.2335440956786
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796576400,
+      "swaps": 418,
+      "volume_usdc": 2361784.938012,
+      "fees_usdc": 1180.7894737760957
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796580000,
+      "swaps": 329,
+      "volume_usdc": 2231630.681413,
+      "fees_usdc": 1115.4382715620443
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796583600,
+      "swaps": 457,
+      "volume_usdc": 3056956.684995,
+      "fees_usdc": 1526.2926217094423
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796587200,
+      "swaps": 357,
+      "volume_usdc": 1784604.927157,
+      "fees_usdc": 892.153548041098
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796590800,
+      "swaps": 287,
+      "volume_usdc": 921528.94232,
+      "fees_usdc": 460.7369664217519
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "hour_start": 1796594400,
+      "swaps": 47,
+      "volume_usdc": 250686.509763,
+      "fees_usdc": 125.30393557817546
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796508000,
+      "swaps": 120,
+      "volume_usdc": 5908896.71293,
+      "fees_usdc": 17743.782851622953
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796511600,
+      "swaps": 104,
+      "volume_usdc": 1712935.653516,
+      "fees_usdc": 5143.819466562275
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796515200,
+      "swaps": 46,
+      "volume_usdc": 724723.360714,
+      "fees_usdc": 2175.49440828513
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796518800,
+      "swaps": 105,
+      "volume_usdc": 8061787.057499,
+      "fees_usdc": 24128.951144729104
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796522400,
+      "swaps": 67,
+      "volume_usdc": 4805714.080986,
+      "fees_usdc": 14419.407557814426
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796526000,
+      "swaps": 99,
+      "volume_usdc": 8580602.796934,
+      "fees_usdc": 25651.52026235022
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796529600,
+      "swaps": 46,
+      "volume_usdc": 980809.624427,
+      "fees_usdc": 2945.5664809551836
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796533200,
+      "swaps": 39,
+      "volume_usdc": 728533.87782,
+      "fees_usdc": 2189.5300431446844
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796536800,
+      "swaps": 29,
+      "volume_usdc": 316385.42628200003,
+      "fees_usdc": 949.7211016910256
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796540400,
+      "swaps": 56,
+      "volume_usdc": 1007142.574475,
+      "fees_usdc": 3024.0014378805554
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796544000,
+      "swaps": 40,
+      "volume_usdc": 1070401.012257,
+      "fees_usdc": 3215.7520237593862
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796547600,
+      "swaps": 39,
+      "volume_usdc": 1034790.640975,
+      "fees_usdc": 3105.9048891635284
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796551200,
+      "swaps": 49,
+      "volume_usdc": 745432.499637,
+      "fees_usdc": 2237.921369981224
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796554800,
+      "swaps": 63,
+      "volume_usdc": 856648.3757249999,
+      "fees_usdc": 2574.561015430318
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796558400,
+      "swaps": 109,
+      "volume_usdc": 4424252.47695,
+      "fees_usdc": 13282.579963769704
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796562000,
+      "swaps": 65,
+      "volume_usdc": 1994576.8806740001,
+      "fees_usdc": 5994.691666810342
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796565600,
+      "swaps": 102,
+      "volume_usdc": 3479832.412414,
+      "fees_usdc": 10448.549446778454
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796569200,
+      "swaps": 133,
+      "volume_usdc": 6809913.469934,
+      "fees_usdc": 20447.13327193573
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796572800,
+      "swaps": 46,
+      "volume_usdc": 2369527.91095,
+      "fees_usdc": 7113.741920307733
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796576400,
+      "swaps": 107,
+      "volume_usdc": 3698050.991727,
+      "fees_usdc": 11108.46890895162
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796580000,
+      "swaps": 97,
+      "volume_usdc": 3390312.903929,
+      "fees_usdc": 10182.19225250086
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796583600,
+      "swaps": 108,
+      "volume_usdc": 7815028.250503,
+      "fees_usdc": 23440.98159342389
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796587200,
+      "swaps": 41,
+      "volume_usdc": 562628.423955,
+      "fees_usdc": 1689.727320295717
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796590800,
+      "swaps": 41,
+      "volume_usdc": 702588.760834,
+      "fees_usdc": 2113.490791674509
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "hour_start": 1796594400,
+      "swaps": 6,
+      "volume_usdc": 376789.886484,
+      "fees_usdc": 1133.1585115040082
+    }
+  ],
+  "030_markouts_by_block_horizon": [
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "n_blocks": 1,
+      "swaps": 10357,
+      "volume_usdc": 60886372.305442,
+      "fees_usdc": 30431.38188762904,
+      "adverse_selection_usdc": -10795.112162363508,
+      "net_lp_pnl_usdc": 19636.26972526553,
+      "adverse_selection_bps": -1.7729931598172497,
+      "net_lp_pnl_bps": 3.225068103377617
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "n_blocks": 5,
+      "swaps": 10347,
+      "volume_usdc": 60858004.411159,
+      "fees_usdc": 30417.19712609176,
+      "adverse_selection_usdc": -11714.898233040356,
+      "net_lp_pnl_usdc": 18702.298893051404,
+      "adverse_selection_bps": -1.924956026144738,
+      "net_lp_pnl_bps": 3.0731041995228696
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "n_blocks": 25,
+      "swaps": 10311,
+      "volume_usdc": 60641567.580483,
+      "fees_usdc": 30309.018844452865,
+      "adverse_selection_usdc": -10567.123358057164,
+      "net_lp_pnl_usdc": 19741.8954863957,
+      "adverse_selection_bps": -1.7425544522793814,
+      "net_lp_pnl_bps": 3.255505468290281
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "n_blocks": 1,
+      "swaps": 1756,
+      "volume_usdc": 72141704.127357,
+      "fees_usdc": 216410.69922975716,
+      "adverse_selection_usdc": -40168.266648704506,
+      "net_lp_pnl_usdc": 176242.43258105265,
+      "adverse_selection_bps": -5.56796753481073,
+      "net_lp_pnl_bps": 24.430034570561162
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "n_blocks": 5,
+      "swaps": 1754,
+      "volume_usdc": 72068846.752974,
+      "fees_usdc": 216191.5196182491,
+      "adverse_selection_usdc": -53517.445565200636,
+      "net_lp_pnl_usdc": 162674.07405304845,
+      "adverse_selection_bps": -7.425877889879261,
+      "net_lp_pnl_bps": 22.572037902956385
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "n_blocks": 25,
+      "swaps": 1751,
+      "volume_usdc": 71781516.176047,
+      "fees_usdc": 215327.49118981857,
+      "adverse_selection_usdc": -81639.65613568977,
+      "net_lp_pnl_usdc": 133687.8350541288,
+      "adverse_selection_bps": -11.373353543475634,
+      "net_lp_pnl_bps": 18.62427017092452
+    }
+  ],
+  "040_markouts_vs_cex": [
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "seconds": 0,
+      "swaps": 10358,
+      "volume_usdc": 60892254.090246,
+      "fees_usdc": 30434.322780031038,
+      "adverse_selection_usdc": -12937.712130493896,
+      "net_lp_pnl_usdc": 17496.610649537142,
+      "adverse_selection_bps": -2.124689309631965,
+      "net_lp_pnl_bps": 2.8733721408319206,
+      "toxic_volume_share_pct": 50.04968288638513
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "seconds": 60,
+      "swaps": 10358,
+      "volume_usdc": 60892254.090246,
+      "fees_usdc": 30434.322780031038,
+      "adverse_selection_usdc": -13483.37755928045,
+      "net_lp_pnl_usdc": 16950.94522075059,
+      "adverse_selection_bps": -2.2143009420044244,
+      "net_lp_pnl_bps": 2.7837605084594608,
+      "toxic_volume_share_pct": 47.75860931642926
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "seconds": 300,
+      "swaps": 10358,
+      "volume_usdc": 60892254.090246,
+      "fees_usdc": 30434.322780031038,
+      "adverse_selection_usdc": -10698.181336783915,
+      "net_lp_pnl_usdc": 19736.141443247125,
+      "adverse_selection_bps": -1.7569034841325735,
+      "net_lp_pnl_bps": 3.241157966331312,
+      "toxic_volume_share_pct": 47.204606423442186
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "seconds": 0,
+      "swaps": 1757,
+      "volume_usdc": 72158306.062531,
+      "fees_usdc": 216460.64970132257,
+      "adverse_selection_usdc": -86648.03440844885,
+      "net_lp_pnl_usdc": 129812.61529287374,
+      "adverse_selection_bps": -12.008047186329643,
+      "net_lp_pnl_bps": 17.98997542713664,
+      "toxic_volume_share_pct": 45.95819522550167
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "seconds": 60,
+      "swaps": 1757,
+      "volume_usdc": 72158306.062531,
+      "fees_usdc": 216460.64970132257,
+      "adverse_selection_usdc": -90179.12308038819,
+      "net_lp_pnl_usdc": 126281.52662093441,
+      "adverse_selection_bps": -12.497400230299295,
+      "net_lp_pnl_bps": 17.500622383166988,
+      "toxic_volume_share_pct": 41.575360738136666
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "seconds": 300,
+      "swaps": 1757,
+      "volume_usdc": 72158306.062531,
+      "fees_usdc": 216460.64970132257,
+      "adverse_selection_usdc": -80242.37980313766,
+      "net_lp_pnl_usdc": 136218.26989818492,
+      "adverse_selection_bps": -11.120324766715166,
+      "net_lp_pnl_bps": 18.877697846751115,
+      "toxic_volume_share_pct": 39.6745986524366
+    }
+  ],
+  "050_flow_split": [
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "flow_bucket": "late_block",
+      "swaps": 8856,
+      "volume_usdc": 46574527.880859,
+      "volume_share_pct": 76.48678567857372,
+      "fees_usdc": 23279.217146590625,
+      "adverse_selection_bps": -3.3190201303015106,
+      "net_lp_pnl_bps": 1.6792521455099676
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "flow_bucket": "mid_block",
+      "swaps": 804,
+      "volume_usdc": 4975886.855785,
+      "volume_share_pct": 8.171625324315364,
+      "fees_usdc": 2487.154925237409,
+      "adverse_selection_bps": -12.51454182494113,
+      "net_lp_pnl_bps": -7.51612647241794
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "flow_bucket": "top_of_block",
+      "swaps": 698,
+      "volume_usdc": 9341839.353602,
+      "volume_share_pct": 15.341588997110911,
+      "fees_usdc": 4667.950708203006,
+      "adverse_selection_bps": 11.76116632304893,
+      "net_lp_pnl_bps": 16.757988181694092
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "flow_bucket": "late_block",
+      "swaps": 1487,
+      "volume_usdc": 49236256.277481,
+      "volume_share_pct": 68.2336642365382,
+      "fees_usdc": 147747.36118383083,
+      "adverse_selection_bps": -22.675853592911242,
+      "net_lp_pnl_bps": 7.331984604853095
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "flow_bucket": "mid_block",
+      "swaps": 153,
+      "volume_usdc": 3242987.580547,
+      "volume_share_pct": 4.494267891677902,
+      "fees_usdc": 9739.84363862387,
+      "adverse_selection_bps": -8.770411795313796,
+      "net_lp_pnl_bps": 21.26314028193787
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "flow_bucket": "top_of_block",
+      "swaps": 117,
+      "volume_usdc": 19679062.204503,
+      "volume_share_pct": 27.272067871783886,
+      "fees_usdc": 58973.44487886788,
+      "adverse_selection_bps": 17.403912531459714,
+      "net_lp_pnl_bps": 47.37152189516886
+    }
+  ],
+  "060_fee_tier_pnl": [
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "fee_ppm": 500,
+      "scope": "all_flow",
+      "swaps": 10358,
+      "volume_usdc": 60892254.090246,
+      "fees_usdc": 30434.322780031038,
+      "adverse_selection_usdc": -10698.181336783915,
+      "net_lp_pnl_usdc": 19736.141443247125,
+      "net_lp_pnl_bps": 3.241157966331312
+    },
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "fee_ppm": 500,
+      "scope": "ex_top_of_block",
+      "swaps": 9660,
+      "volume_usdc": 51550414.736644,
+      "fees_usdc": 25766.372071828035,
+      "adverse_selection_usdc": -21685.273976875615,
+      "net_lp_pnl_usdc": 4081.0980949524173,
+      "net_lp_pnl_bps": 0.7916712437332569
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "fee_ppm": 3000,
+      "scope": "all_flow",
+      "swaps": 1757,
+      "volume_usdc": 72158306.062531,
+      "fees_usdc": 216460.64970132257,
+      "adverse_selection_usdc": -80242.37980313766,
+      "net_lp_pnl_usdc": 136218.26989818492,
+      "net_lp_pnl_bps": 18.877697846751115
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "fee_ppm": 3000,
+      "scope": "ex_top_of_block",
+      "swaps": 1640,
+      "volume_usdc": 52479243.858028,
+      "fees_usdc": 157487.20482245472,
+      "adverse_selection_usdc": -114491.64753397017,
+      "net_lp_pnl_usdc": 42995.55728848454,
+      "net_lp_pnl_bps": 8.19286905215333
+    }
+  ],
+  "070_coverage": [
+    {
+      "pool_name": "USDC/WETH 0.05%",
+      "first_block": 26566831,
+      "last_block": 26574029,
+      "first_swap_utc": "2026-12-05 22:00:59",
+      "last_swap_utc": "2026-12-06 22:03:59",
+      "swaps": 10358,
+      "blocks_with_swaps": 4913,
+      "swaps_with_cex_price_300s": 10358
+    },
+    {
+      "pool_name": "USDC/WETH 0.30%",
+      "first_block": 26566836,
+      "last_block": 26574020,
+      "first_swap_utc": "2026-12-05 22:01:59",
+      "last_swap_utc": "2026-12-06 22:02:11",
+      "swaps": 1757,
+      "blocks_with_swaps": 1286,
+      "swaps_with_cex_price_300s": 1757
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+blocks 26566830 to 26574029 (7200 blocks), 3 endpoint(s)
+swaps stored: 12115
+klines fetched: 1452
+020_hourly_volume_fees: 50 rows
+030_markouts_by_block_horizon: 6 rows
+040_markouts_vs_cex: 6 rows
+050_flow_split: 6 rows
+060_fee_tier_pnl: 4 rows
+070_coverage: 2 rows
