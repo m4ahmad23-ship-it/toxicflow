@@ -43,7 +43,7 @@ eth_getLogs ──► decode raw log ──► SQLite ──► versioned SQL �
 
 ```bash
 make install        # dev tools and an editable install
-make check test     # ruff, mypy (strict) and 37 tests, no network
+make check test     # ruff, mypy (strict) and 38 tests, no network
 make forge          # the Solidity test, needs Foundry
 
 make run            # the latest 7,200 finalised blocks, about a day; no API key needed

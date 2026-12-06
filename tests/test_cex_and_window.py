@@ -75,3 +75,8 @@ def test_summary_renders_query_outputs_only() -> None:
     assert "| P | 26571341 | 1,612 |" in text
     assert "| P | -1.24 | 1,234,567.89 |" in text
     assert "020_hourly" not in text
+
+
+def test_connect_creates_the_database_folder(tmp_path: Path) -> None:
+    conn = db.connect(tmp_path / "new" / "folder" / "t.db")
+    assert conn.execute("SELECT COUNT(*) FROM swaps").fetchone()[0] == 0
