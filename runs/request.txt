@@ -1,0 +1,6 @@
+# A run request. Changing this file on main starts the real-run workflow, which
+# ingests the latest finalised blocks, runs the SQL reports and commits the
+# results to results/published/<first block>-<last block>/.
+#
+# 7200 blocks is about one day.
+blocks=7200

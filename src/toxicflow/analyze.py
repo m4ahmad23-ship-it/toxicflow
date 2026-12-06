@@ -1,6 +1,7 @@
 """Run the versioned SQL reports and write their results as JSON.
 
-    python -m toxicflow.analyze --db data/toxicflow.db --out results/results.json
+    python -m toxicflow.analyze --db data/toxicflow.db --out results/results.json \\
+        --summary results/summary.md
 
 Every number in the output comes from a .sql file in sql/. Python only runs
 the files and serialises the rows.
@@ -16,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from . import db
+from .report import render_summary
 
 VIEWS_FILE = "010_views.sql"
 
@@ -38,12 +40,15 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--db", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--summary", help="also write the results as Markdown tables")
     args = parser.parse_args(argv)
 
     results = run_reports(db.connect(args.db))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+    if args.summary:
+        Path(args.summary).write_text(render_summary(results), encoding="utf-8")
     for name, rows in results.items():
         print(f"{name}: {len(rows)} rows")
 

@@ -1,9 +1,14 @@
 """Ingest Swap logs, block timestamps and CEX klines into SQLite.
 
-    python -m toxicflow.ingest --db data/toxicflow.db --from-block N --to-block M \\
-        --klines-csv data/ETHUSDC-1m.csv
+    # the latest 7,200 finalised blocks (about a day), no API key needed
+    python -m toxicflow.ingest --db data/toxicflow.db --last-blocks 7200 --fetch-klines
 
-The node URL is read from --rpc-url or the RPC_URL environment variable.
+    # an explicit range with reference prices from downloaded kline files
+    python -m toxicflow.ingest --db data/toxicflow.db --from-block N --to-block M \\
+        --klines-csv data/ETHUSDC-1m-2026-12-05.csv
+
+Endpoints: --rpc-url (repeatable), else RPC_URL (comma separated), else the
+public endpoints in config.DEFAULT_RPC_URLS.
 """
 
 from __future__ import annotations
@@ -15,7 +20,7 @@ from collections.abc import Sequence
 
 from . import cex, db, rpc
 from .abi import SWAP_TOPIC0, decode_swap_log
-from .config import CEX_SYMBOL, POOLS
+from .config import CEX_SYMBOL, CONFIRMATIONS, DEFAULT_RPC_URLS, MAX_HORIZON_SECONDS, POOLS
 
 
 def ingest_swaps(
@@ -51,26 +56,63 @@ def ingest_swaps(
     return total
 
 
+def latest_window(
+    transport: rpc.Transport, blocks: int, *, confirmations: int = CONFIRMATIONS
+) -> tuple[int, int]:
+    """The inclusive range of the latest `blocks` blocks that are `confirmations` behind the head."""
+    to_block = rpc.get_block_number(transport) - confirmations
+    return to_block - blocks + 1, to_block
+
+
+def fetch_reference_prices(conn: sqlite3.Connection, *, get: cex.HttpGet | None = None) -> int:
+    """Fetch klines covering every stored swap, from a minute before the first to the longest horizon."""
+    first, last = conn.execute(
+        "SELECT MIN(b.timestamp), MAX(b.timestamp) FROM swaps s JOIN blocks b USING (block_number)"
+    ).fetchone()
+    if first is None:
+        return 0
+    start, end = first - 60, last + MAX_HORIZON_SECONDS + 120
+    if get is None:
+        bars = cex.fetch_klines(CEX_SYMBOL, start, end)
+    else:
+        bars = cex.fetch_klines(CEX_SYMBOL, start, end, get=get)
+    return db.insert_cex_prices(conn, CEX_SYMBOL, bars)
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--db", required=True)
-    parser.add_argument("--from-block", type=int, required=True)
-    parser.add_argument("--to-block", type=int, required=True)
-    parser.add_argument("--rpc-url", default=os.environ.get("RPC_URL"))
+    parser.add_argument("--from-block", type=int)
+    parser.add_argument("--to-block", type=int)
+    parser.add_argument("--last-blocks", type=int, help="ingest the latest N finalised blocks")
+    parser.add_argument("--rpc-url", action="append", default=[])
     parser.add_argument("--chunk", type=int, default=2_000)
     parser.add_argument("--klines-csv", action="append", default=[])
+    parser.add_argument("--fetch-klines", action="store_true", help="fetch reference prices from Binance")
     args = parser.parse_args(argv)
-    if not args.rpc_url:
-        parser.error("pass --rpc-url or set RPC_URL")
+
+    explicit = args.from_block is not None and args.to_block is not None
+    if explicit == (args.last_blocks is not None):
+        parser.error("pass either --from-block and --to-block, or --last-blocks")
+
+    urls = args.rpc_url or [u.strip() for u in os.environ.get("RPC_URL", "").split(",") if u.strip()]
+    urls = urls or list(DEFAULT_RPC_URLS)
+    transport = rpc.fallback_transport([rpc.http_transport(url) for url in urls])
+
+    if explicit:
+        from_block, to_block = args.from_block, args.to_block
+    else:
+        from_block, to_block = latest_window(transport, args.last_blocks)
+    print(f"blocks {from_block} to {to_block} ({to_block - from_block + 1} blocks), {len(urls)} endpoint(s)")
 
     conn = db.connect(args.db)
-    count = ingest_swaps(
-        conn, rpc.http_transport(args.rpc_url), POOLS, args.from_block, args.to_block, chunk=args.chunk
-    )
+    count = ingest_swaps(conn, transport, POOLS, from_block, to_block, chunk=args.chunk)
     print(f"swaps stored: {count}")
     for path in args.klines_csv:
         bars = db.insert_cex_prices(conn, CEX_SYMBOL, cex.read_kline_csv(path))
         print(f"klines stored from {path}: {bars}")
+    if args.fetch_klines:
+        print(f"klines fetched: {fetch_reference_prices(conn)}")
     conn.commit()
 
 

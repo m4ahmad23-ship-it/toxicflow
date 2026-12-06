@@ -126,6 +126,17 @@ def test_cex_markouts(conn: sqlite3.Connection) -> None:
     assert rows[0]["net_lp_pnl_usdc"] == pytest.approx((2006 - 2005) + (-2000 + 2010) + (100 - 20.12))
     assert rows[60]["net_lp_pnl_usdc"] == pytest.approx((2006 - 2010) + (-2000 + 2012) + (100 - 20.15))
     assert rows[300]["net_lp_pnl_usdc"] == pytest.approx((2006 - 2030) + (-2000 + 2040) + (100 - 20.50))
+    # only the first swap loses money for LPs at 60 and 300 seconds: 2,006 of 4,106 USDC of volume
+    assert rows[0]["toxic_volume_share_pct"] == 0
+    assert rows[60]["toxic_volume_share_pct"] == pytest.approx(100 * 2006 / 4106)
+    assert rows[300]["toxic_volume_share_pct"] == pytest.approx(100 * 2006 / 4106)
+
+
+def test_coverage_report(conn: sqlite3.Connection) -> None:
+    (row,) = run_reports(conn)["070_coverage"]
+    assert (row["first_block"], row["last_block"], row["swaps"], row["blocks_with_swaps"]) == (100, 106, 3, 3)
+    assert row["first_swap_utc"] == "2023-11-14 22:14:00"
+    assert row["swaps_with_cex_price_300s"] == 3
 
 
 def test_flow_split_and_fee_tier_reports(conn: sqlite3.Connection) -> None:

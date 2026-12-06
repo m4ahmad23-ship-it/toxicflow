@@ -1,8 +1,9 @@
-"""Minimal JSON-RPC client: chunked `eth_getLogs` and batched block timestamps."""
+"""Minimal JSON-RPC client: chunked `eth_getLogs`, batched block timestamps, endpoint fallback."""
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+import time
+from collections.abc import Callable, Iterator, Sequence
 from typing import Any
 
 import requests
@@ -14,13 +15,58 @@ class RpcError(RuntimeError):
     pass
 
 
-def http_transport(url: str, timeout: float = 30.0) -> Transport:
-    session = requests.Session()
+RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
+
+
+def http_transport(
+    url: str,
+    timeout: float = 30.0,
+    *,
+    retries: int = 3,
+    sleep: Callable[[float], None] = time.sleep,
+    session: requests.Session | None = None,
+) -> Transport:
+    """POST JSON-RPC payloads to one endpoint, backing off on rate limits and server errors."""
+    http = session or requests.Session()
 
     def send(payload: Any) -> Any:
-        response = session.post(url, json=payload, timeout=timeout)
-        response.raise_for_status()
-        return response.json()
+        for attempt in range(retries + 1):
+            response = http.post(url, json=payload, timeout=timeout)
+            if response.status_code in RETRY_STATUS and attempt < retries:
+                sleep(2.0**attempt)
+                continue
+            response.raise_for_status()
+            return response.json()
+        raise AssertionError("unreachable")
+
+    return send
+
+
+def fallback_transport(transports: Sequence[Transport]) -> Transport:
+    """Try each endpoint in order and return the first reply that is not an error.
+
+    Public endpoints differ in what they serve (some only answer `eth_getLogs`
+    for recent blocks). If every endpoint refuses, the last refusal is returned
+    or raised, so the caller's own handling (such as halving a block range)
+    still applies.
+    """
+    if not transports:
+        raise ValueError("at least one transport is required")
+
+    def send(payload: Any) -> Any:
+        reply: Any = None
+        failure: requests.RequestException | None = None
+        for transport in transports:
+            try:
+                reply = transport(payload)
+            except requests.RequestException as exc:
+                failure = exc
+                continue
+            if not (isinstance(reply, dict) and "error" in reply):
+                return reply
+        if reply is None and failure is not None:
+            raise failure
+        return reply
 
     return send
 
@@ -30,6 +76,11 @@ def _call(transport: Transport, method: str, params: list[Any]) -> Any:
     if "error" in reply:
         raise RpcError(str(reply["error"]))
     return reply["result"]
+
+
+def get_block_number(transport: Transport) -> int:
+    """The latest block number the node knows."""
+    return int(_call(transport, "eth_blockNumber", []), 16)
 
 
 def get_logs(
@@ -67,16 +118,36 @@ def get_logs(
 def get_block_timestamps(
     transport: Transport, block_numbers: list[int], *, batch: int = 100
 ) -> dict[int, int]:
-    """Fetch block timestamps with JSON-RPC batch requests."""
+    """Fetch block timestamps with JSON-RPC batch requests.
+
+    Batch size limits also differ by provider, so a refused batch is halved,
+    down to one block per request, before giving up.
+    """
     out: dict[int, int] = {}
-    for i in range(0, len(block_numbers), batch):
-        group = block_numbers[i : i + batch]
+    size = max(1, batch)
+    i = 0
+    while i < len(block_numbers):
+        group = block_numbers[i : i + size]
         payload = [
             {"jsonrpc": "2.0", "id": n, "method": "eth_getBlockByNumber", "params": [hex(n), False]}
             for n in group
         ]
-        for reply in transport(payload):
-            if "error" in reply or reply.get("result") is None:
-                raise RpcError(f"block {reply.get('id')}: {reply.get('error')}")
-            out[int(reply["id"])] = int(reply["result"]["timestamp"], 16)
+        try:
+            replies = transport(payload)
+            if not isinstance(replies, list):
+                raise RpcError(f"batch refused: {replies}")
+            found: dict[int, int] = {}
+            for reply in replies:
+                if "error" in reply or reply.get("result") is None:
+                    raise RpcError(f"block {reply.get('id')}: {reply.get('error')}")
+                found[int(reply["id"])] = int(reply["result"]["timestamp"], 16)
+            if set(found) != set(group):
+                raise RpcError("batch reply is missing blocks")
+        except (RpcError, requests.RequestException):
+            if size == 1:
+                raise
+            size = max(1, size // 2)
+            continue
+        out.update(found)
+        i += len(group)
     return out

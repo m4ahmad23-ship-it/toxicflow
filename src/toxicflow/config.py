@@ -25,3 +25,18 @@ POOLS = (
 )
 
 CEX_SYMBOL = "ETHUSDC"
+
+# Public endpoints that need no API key, tried in order. Limits vary and change;
+# pass --rpc-url or set RPC_URL to use a private endpoint instead.
+DEFAULT_RPC_URLS = (
+    "https://ethereum-rpc.publicnode.com",
+    "https://eth.merkle.io",
+    "https://rpc.mevblocker.io",
+)
+
+# "Latest" windows stop this many blocks behind the head, about two epochs, so
+# the blocks ingested are finalised and cannot be reorganised.
+CONFIRMATIONS = 64
+
+# The longest markout horizon, used to size the reference-price window.
+MAX_HORIZON_SECONDS = 300

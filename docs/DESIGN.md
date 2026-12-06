@@ -26,6 +26,10 @@ What is not handled: a swap that existed in an orphaned block and has no counter
 
 `eth_getLogs` limits are not standardised. Some providers cap the block span (10 on one popular free tier, 500 to 10,000 elsewhere) and some cap the result count. The fetcher starts at 2,000 blocks, halves the span on any refusal and keeps the smaller span, so it settles at whatever the provider allows without a per-provider table. A single block that still fails is raised, not skipped.
 
+Three public endpoints are configured as defaults and tried in order, because they differ in what they serve: some answer `eth_getLogs` only for recent blocks. A refusal from one endpoint moves to the next, and only if all refuse does the span get halved. HTTP 429 and 5xx replies are retried with exponential backoff first.
+
+A "latest N blocks" window ends 64 blocks behind the head, about two epochs. Those blocks are finalised, which removes the reorganisation case in section 3 for the default way of running.
+
 Block timestamps come from the log itself when the node includes `blockTimestamp`, and otherwise from batched `eth_getBlockByNumber` calls for only the blocks that have swaps.
 
 ## 5. The markout
@@ -44,11 +48,19 @@ The CEX markout uses Binance ETHUSDC, where price discovery for this pair mostly
 
 Arbitrage against a centralised exchange is a race to be first in the block, so it concentrates in the earliest transaction slots. Bucketing by `tx_index` (0 to 3, 4 to 10, above 10) is free, since every log carries it, and separates most of that flow from retail and aggregator flow. It is a proxy: it will mislabel some transactions in both directions, and it should be read as a split of the block, not a classification of intent.
 
+The report also gives a toxic volume share: the fraction of volume on which liquidity providers lost money at the horizon after the fee. It is a count of losing volume, not a size of loss, so it should be read next to the bps figure and never instead of it.
+
 ## 8. Where the model is allowed
 
 All arithmetic is in SQL files under version control. The model receives the results JSON and writes prose. The verifier then pulls every number out of the memo and requires each to equal a result value at the precision written, allowing only a short list of study-design constants (horizons, fee tiers, thresholds). A number the model derived itself, even a correct sum, fails. The intent is that a reader can trust any figure in the memo without rereading the SQL.
 
-## 9. What would make it stronger
+## 9. How results get published
+
+`runs/request.txt` is the only way a published result comes into being. Changing it on `main` starts a workflow that ingests, runs the SQL and commits the outputs with the run id and the commit that requested them. Nothing is typed into a results file by hand, and the memo is committed only if the verifier passes it.
+
+The trade-off is that a run reflects whatever window was latest when it started, so two runs are not comparable unless their windows are. `070_coverage.sql` states the window for that reason.
+
+## 10. What would make it stronger
 
 - One-second klines, or trades, for the reference price.
 - Liquidity-weighted results using the `liquidity` field, and position-level P&L for a chosen range.

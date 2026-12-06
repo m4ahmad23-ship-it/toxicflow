@@ -1,36 +1,37 @@
-# Run the pipeline on a real mainnet window. Started by hand from the Actions tab.
+# Run the pipeline on real Ethereum mainnet data and commit the results.
 #
-# Needs one repository secret:
-#   RPC_URL        an Ethereum mainnet JSON-RPC endpoint
-# Optional, for the memo step (any OpenAI-compatible chat-completions endpoint):
-#   MEMO_API_URL, MEMO_API_KEY, MEMO_MODEL
-#
-# The results are uploaded as an artifact; nothing is committed by this workflow.
+# Starts when runs/request.txt changes on main, or by hand from the Actions tab.
+# It needs no secrets: the defaults are public endpoints with no API key.
+# Optional repository secrets:
+#   RPC_URL                               a private mainnet endpoint (comma separated for several)
+#   MEMO_API_URL, MEMO_API_KEY, MEMO_MODEL  an OpenAI-compatible chat endpoint for the memo
 name: real-run
 
 on:
   workflow_dispatch:
     inputs:
-      from_block:
-        description: First block (inclusive)
-        required: true
-      to_block:
-        description: Last block (inclusive)
-        required: true
-      dates:
-        description: UTC dates the window touches, space separated (YYYY-MM-DD). Include the day after if it ends near midnight.
-        required: true
+      blocks:
+        description: How many of the latest finalised blocks to ingest (7200 is about a day)
+        default: "7200"
+  push:
+    branches: [main]
+    paths: [runs/request.txt]
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency: real-run
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     env:
-      FROM_BLOCK: ${{ inputs.from_block }}
-      TO_BLOCK: ${{ inputs.to_block }}
-      DATES: ${{ inputs.dates }}
+      INPUT_BLOCKS: ${{ inputs.blocks }}
       RPC_URL: ${{ secrets.RPC_URL }}
       MEMO_API_URL: ${{ secrets.MEMO_API_URL }}
       MEMO_API_KEY: ${{ secrets.MEMO_API_KEY }}
@@ -43,35 +44,58 @@ jobs:
       # editable install: the package reads its SQL files from the repository's sql/ folder
       - run: python -m pip install --quiet -e .
 
-      - name: Download Binance ETHUSDC 1-minute klines
+      - name: Read the run request
         run: |
-          mkdir -p data/klines
-          for day in $DATES; do
-            case "$day" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) echo "bad date: $day"; exit 1 ;; esac
-            curl -fsSL "https://data.binance.vision/data/spot/daily/klines/ETHUSDC/1m/ETHUSDC-1m-$day.zip" -o "data/$day.zip"
-            unzip -o -q "data/$day.zip" -d data/klines
-          done
+          blocks="${INPUT_BLOCKS:-}"
+          if [ -z "$blocks" ]; then
+            blocks="$(grep -E '^blocks=[0-9]+$' runs/request.txt | tail -1 | cut -d= -f2)"
+          fi
+          case "$blocks" in ''|*[!0-9]*) echo "no valid block count in the request"; exit 1 ;; esac
+          echo "BLOCKS=$blocks" >> "$GITHUB_ENV"
 
       - name: Ingest swaps and reference prices
         run: |
-          args=()
-          for file in data/klines/*.csv; do args+=(--klines-csv "$file"); done
-          python -m toxicflow.ingest --db data/toxicflow.db \
-            --from-block "$FROM_BLOCK" --to-block "$TO_BLOCK" "${args[@]}"
+          python -m toxicflow.ingest --db data/toxicflow.db --last-blocks "$BLOCKS" --fetch-klines 2>&1 | tee -a run.log
+          range="$(sed -n 's/^blocks \([0-9]*\) to \([0-9]*\) .*/\1-\2/p' run.log | head -1)"
+          test -n "$range"
+          echo "DEST=results/published/$range" >> "$GITHUB_ENV"
 
       - name: Run the SQL reports
-        run: python -m toxicflow.analyze --db data/toxicflow.db --out results/results.json
+        run: |
+          mkdir -p "$DEST"
+          python -m toxicflow.analyze --db data/toxicflow.db --out "$DEST/results.json" \
+            --summary "$DEST/summary.md" 2>&1 | tee -a run.log
 
-      - name: Draft the memo
+      # The memo is published only if every number in it matches the SQL results.
+      - name: Draft and verify the memo
         if: env.MEMO_API_KEY != ''
-        run: python -m toxicflow.memo --results results/results.json --out results/memo.md
+        run: |
+          python -m toxicflow.memo --results "$DEST/results.json" --out memo.md 2>&1 | tee -a run.log
+          if python -m toxicflow.verify_memo --results "$DEST/results.json" --memo memo.md 2>&1 | tee -a run.log; then
+            cp memo.md "$DEST/memo.md"
+          else
+            echo "memo rejected by the verifier and not published" | tee -a run.log
+          fi
 
-      - name: Verify every number in the memo
-        if: env.MEMO_API_KEY != ''
-        run: python -m toxicflow.verify_memo --results results/results.json --memo results/memo.md
+      - name: Commit the results
+        run: |
+          cp run.log "$DEST/run.log"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/published
+          git commit -m "Publish results for blocks ${DEST##*/}" -m "Produced by the real-run workflow, run ${GITHUB_RUN_ID}, at commit ${GITHUB_SHA}."
+          git pull --rebase --quiet
+          git push
 
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: results-${{ inputs.from_block }}-${{ inputs.to_block }}
-          path: results/
+      # A failed run leaves its log in the repository so the cause is visible without the Actions tab.
+      - name: Commit the log of a failed run
+        if: failure()
+        run: |
+          test -f run.log || echo "failed before ingestion started" > run.log
+          cp run.log runs/last-failure.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs/last-failure.log
+          git commit -m "Record the log of failed run ${GITHUB_RUN_ID}"
+          git pull --rebase --quiet
+          git push
