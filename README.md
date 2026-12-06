@@ -65,7 +65,18 @@ For the memo, set `MEMO_API_URL`, `MEMO_API_KEY` and `MEMO_MODEL` to any OpenAI-
 
 Runs are requested in version control. Changing `runs/request.txt` on `main` starts the `real-run` workflow, which ingests the latest finalised blocks, runs the SQL and commits `results.json`, `summary.md` and the run log to `results/published/<first block>-<last block>/`. Every published number therefore has a commit that asked for it and a workflow run that produced it.
 
-No run has been published yet.
+### First run: 5 to 6 December 2026
+
+7,200 blocks (26566830 to 26574029), 12,115 swaps, every one matched to a reference price. Net LP P&L is marked against Binance 300 seconds after each swap.
+
+| Pool | Swaps | Volume (USDC) | Fee | Adverse selection | Net LP P&L | Net without top-of-block flow |
+|---|---:|---:|---:|---:|---:|---:|
+| USDC/WETH 0.05% | 10,358 | 60,892,254 | 5 bps | -1.76 bps | 3.24 bps | 0.79 bps |
+| USDC/WETH 0.30% | 1,757 | 72,158,306 | 30 bps | -11.12 bps | 18.88 bps | 8.19 bps |
+
+Both tiers kept part of their fees over this day, with adverse selection taking about a third. The surprise is the flow split: top-of-block flow was the most profitable flow for liquidity providers, the opposite of the hypothesis that it carries the informed arbitrage. On the 0.30% pool that result rests on 117 swaps, so it is an open question and not a conclusion.
+
+This is one day with no confidence intervals. The full tables, the findings note and the run log are in [`results/published/26566830-26574029/`](results/published/26566830-26574029/).
 
 One check has been done on synthetic data: when prices follow a random walk with no informed flow, net LP P&L at the block horizons comes out at the fee tier (about 5 bps and 30 bps), which is what the accounting should give.
 
