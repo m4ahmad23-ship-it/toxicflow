@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/toxicflow/toxicflow/src/toxicflow/ingest.py", line 120, in <module>
+    main()
+  File "/home/runner/work/toxicflow/toxicflow/src/toxicflow/ingest.py", line 108, in main
+    conn = db.connect(args.db)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/toxicflow/toxicflow/src/toxicflow/db.py", line 26, in connect
+    conn = sqlite3.connect(str(path))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: unable to open database file
+blocks 26566824 to 26574023 (7200 blocks), 3 endpoint(s)
